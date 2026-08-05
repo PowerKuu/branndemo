@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nb" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – Brannrådgivning AS</title>
+  <meta name="description" content="Kontakt Brannrådgivning AS: Kartheia 5, 4626 Kristiansand S. Telefon +47 924 77 077, e-post post@brannradgivning.no. Org.nr 924 496 983.">
+  <link rel="canonical" href="https://www.brannradgivning.no/kontakt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brannrådgivning AS">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:title" content="Kontakt – Brannrådgivning AS">
+  <meta property="og:description" content="Kartheia 5, 4626 Kristiansand S. Telefon +47 924 77 077, e-post post@brannradgivning.no.">
+  <meta property="og:url" content="https://www.brannradgivning.no/kontakt.html">
+  <meta property="og:image" content="https://www.brannradgivning.no/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#hovedinnhold">Hopp til innhold</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.png" alt="Brannrådgivning AS" width="800" height="223">
+      </a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+          Meny
+        </button>
+        <ul id="site-menu" class="nav-menu">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="tjenester.html">Tjenester</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hovedinnhold">
+
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Kontakt</p>
+        <h1>Ta kontakt</h1>
+        <p class="lead">Beskriv gjerne prosjektet kort – adresse, type bygg og hvilken fase dere er i – så kommer vi raskt i gang med avklaringene.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid">
+
+        <div>
+          <h2 class="h-bar">Kontaktinformasjon</h2>
+          <dl class="contact-details">
+            <dt>Besøksadresse</dt>
+            <dd>
+              <address>Kartheia 5, 4626 Kristiansand S</address>
+            </dd>
+            <dt>Telefon</dt>
+            <dd><a href="tel:+4792477077">+47 924 77 077</a></dd>
+            <dt>E-post</dt>
+            <dd><a href="mailto:post@brannradgivning.no">post@brannradgivning.no</a></dd>
+            <dt>Organisasjonsnummer</dt>
+            <dd>924 496 983</dd>
+          </dl>
+          <p class="form-note"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kartheia+5%2C+4626+Kristiansand+S" rel="noopener">Vis Kartheia 5 i Google Maps</a></p>
+        </div>
+
+        <!--
+          Skjemaet sender i dag via mailto: (åpner brukerens e-postprogram).
+          For innsending uten e-postklient, velg ett av alternativene:
+
+          Netlify Forms:
+            <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            (behold name-attributtene under, legg til <input type="hidden" name="form-name" value="kontakt">)
+
+          Formspree:
+            <form action="https://formspree.io/f/DIN-SKJEMA-ID" method="POST">
+        -->
+        <form class="contact-form" action="mailto:post@brannradgivning.no" method="post" enctype="text/plain">
+          <h2>Send oss en melding</h2>
+          <div class="field">
+            <label for="navn">Navn</label>
+            <input type="text" id="navn" name="navn" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="epost">E-post</label>
+            <input type="email" id="epost" name="epost" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon (valgfritt)</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="melding">Melding</label>
+            <textarea id="melding" name="melding" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send melding</button>
+          <p class="form-note">Knappen åpner e-postprogrammet ditt med meldingen ferdig utfylt. Du kan også skrive direkte til <a href="mailto:post@brannradgivning.no">post@brannradgivning.no</a>.</p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-hvit.png" alt="Brannrådgivning AS" width="800" height="223">
+        <p>Brannteknisk rådgivning i alle faser – fra reguleringsplan til bruksfase.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Kontakt</p>
+        <address>
+          <ul>
+            <li>Kartheia 5, 4626 Kristiansand S</li>
+            <li><a href="tel:+4792477077">+47 924 77 077</a></li>
+            <li><a href="mailto:post@brannradgivning.no">post@brannradgivning.no</a></li>
+          </ul>
+        </address>
+      </div>
+      <div>
+        <p class="footer-heading">Sider</p>
+        <ul>
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="tjenester.html">Tjenester</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Brannrådgivning AS · Org.nr 924 496 983</p>
+    </div>
+  </footer>
+</body>
+</html>

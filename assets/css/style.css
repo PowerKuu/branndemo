@@ -1,0 +1,812 @@
+/* Brannrådgivning AS — felles stilark */
+
+/* ---------- Font ---------- */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-var-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --brand: #F55038;        /* logofarge — kun store flater, streker og hvit tekst på mørk bunn */
+  --brand-deep: #C43A22;   /* mørknet variant, AA-kontrast mot hvit for lenker og knapper */
+  --brand-deeper: #A93017;
+  --ink: #1A1A1A;
+  --text: #2E2C29;
+  --muted: #6B6660;
+  --bg: #FFFFFF;
+  --bg-warm: #F7F6F4;
+  --line: #E4E1DB;
+  --line-input: #C9C5BE;
+  --footer-muted: #B9B4AC;
+  --max: 1120px;
+}
+
+/* ---------- Basis ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+address {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section {
+  padding-block: 3.25rem;
+}
+
+.section--warm {
+  background: var(--bg-warm);
+  border-block: 1px solid var(--line);
+}
+
+.prose {
+  max-width: 70ch;
+}
+
+.prose ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+.split {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: 4.25rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .section {
+    padding-block: 5rem;
+  }
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+}
+
+/* Kicker og overskriftsstrek — hentet fra den oransje streken i logoen */
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 3px;
+  background: var(--brand);
+}
+
+.h-bar::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  background: var(--brand);
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- Hopp til innhold ---------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  color: #fff;
+}
+
+/* ---------- Toppfelt og meny ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 72px;
+  flex-wrap: wrap;
+  padding-block: 0.6rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand img {
+  display: block;
+  height: 46px;
+  width: auto;
+}
+
+.nav-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.nav-menu a {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-menu a:hover {
+  color: var(--brand-deep);
+}
+
+.nav-menu a[aria-current="page"] {
+  font-weight: 600;
+  border-bottom-color: var(--brand);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 799.98px) {
+  .brand img {
+    height: 38px;
+  }
+
+  /* Med JS: menyen kollapser bak en knapp. Uten JS: lenkene ligger synlige. */
+  .js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.45rem 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .nav-toggle-box {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 18px;
+  }
+
+  .nav-toggle-box span {
+    display: block;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 0.15s, opacity 0.15s;
+  }
+
+  .nav-open .nav-toggle-box span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-open .nav-toggle-box span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-open .nav-toggle-box span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .js .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.25rem 1.25rem 1rem;
+  }
+
+  .js .nav-open .nav-menu {
+    display: flex;
+  }
+
+  .js .nav-menu a {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .js .nav-menu li:last-child a {
+    border-bottom: none;
+  }
+
+  .js .nav-menu a[aria-current="page"] {
+    color: var(--brand-deep);
+  }
+}
+
+/* ---------- Knapper ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  background: var(--brand-deep);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-deeper);
+  color: #fff;
+}
+
+.btn-ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brand-deep);
+  color: var(--brand-deep);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn-light:hover {
+  background: var(--bg-warm);
+  color: var(--ink);
+}
+
+/* ---------- Hovedfelt (hero) ---------- */
+
+.hero {
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--line);
+  padding-block: 3.5rem;
+}
+
+.hero h1 {
+  max-width: 22ch;
+  margin-bottom: 1rem;
+}
+
+.hero .lead {
+  font-size: 1.125rem;
+  max-width: 58ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding-block: 5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding-block: 6.5rem;
+  }
+}
+
+/* ---------- Kort ---------- */
+
+.card-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1.5rem;
+}
+
+.card-icon {
+  color: var(--brand-deep);
+  margin-bottom: 0.9rem;
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.card .tk {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  font-size: 0.975rem;
+  margin-bottom: 0.75rem;
+}
+
+.card a {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Godkjenningsliste ---------- */
+
+.approvals {
+  margin: 1.75rem 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 52rem;
+}
+
+.approvals > div {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .approvals > div {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.approvals dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.approvals dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Kontaktstripe ---------- */
+
+.cta-band {
+  background: var(--ink);
+  color: #EAE7E2;
+  padding-block: 3rem;
+}
+
+.cta-band h2 {
+  color: #fff;
+}
+
+.cta-band .band-inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .cta-band .band-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+.cta-band .band-contact a {
+  color: #fff;
+}
+
+.cta-band .band-contact a:hover {
+  color: var(--brand);
+}
+
+.cta-band .band-contact {
+  font-size: 1.05rem;
+}
+
+.cta-band .btn-light {
+  text-decoration: none;
+}
+
+.cta-band :focus-visible {
+  outline-color: var(--brand);
+}
+
+/* ---------- Innholdsfortegnelse (tjenester) ---------- */
+
+.toc {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+}
+
+.toc a {
+  font-size: 0.95rem;
+}
+
+/* Ankerpunkter skal ikke gjemmes bak den faste toppmenyen */
+.service {
+  scroll-margin-top: 90px;
+}
+
+/* ---------- Personer ---------- */
+
+.people {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  max-width: 44rem;
+}
+
+@media (min-width: 640px) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.person {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
+  border-radius: 3px;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+}
+
+.person h3 {
+  margin-bottom: 0.15rem;
+}
+
+.person .role {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.person p {
+  font-size: 0.975rem;
+}
+
+.people-note {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Kontaktside ---------- */
+
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4rem;
+  }
+}
+
+.contact-details dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 1.1rem;
+}
+
+.contact-details dt:first-child {
+  margin-top: 0;
+}
+
+.contact-details dd {
+  margin: 0.15rem 0 0;
+}
+
+.contact-form {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg-warm);
+  padding: 1.5rem;
+}
+
+.contact-form h2 {
+  font-size: 1.25rem;
+}
+
+.field {
+  margin-top: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-input);
+  border-radius: 2px;
+  background: #fff;
+  font: inherit;
+  color: var(--text);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--brand-deep);
+}
+
+.field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.form-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.9rem;
+}
+
+.contact-form .btn {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Bunnfelt ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: #EAE7E2;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: 3rem 2.25rem;
+}
+
+@media (min-width: 800px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.footer-brand img {
+  height: 38px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  max-width: 34ch;
+  color: var(--footer-muted);
+}
+
+.footer-heading {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--footer-muted);
+  margin: 0 0 0.75rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer li {
+  margin-bottom: 0.4rem;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer a:hover {
+  color: var(--brand);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--brand);
+}
+
+.footer-bottom {
+  border-top: 1px solid #33312E;
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--footer-muted);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ---------- 404 ---------- */
+
+.error-section {
+  padding-block: 6rem;
+  text-align: left;
+}
+
+.error-code {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
