@@ -15,14 +15,15 @@ på en hvilken som helst statisk vert.
 | `kontakt.html` | Kontaktinformasjon og skjema |
 | `404.html` | Feilside (bruker rot-absolutte stier, forutsetter hosting på domenerot) |
 | `robots.txt`, `sitemap.xml` | For søkemotorer, peker mot `www.brannradgivning.no` |
-| `favicon.ico` | Generert fra flammemerket i logoen (16/32/48 px) |
+| `favicon.ico` | Generert fra `691c238c37c0abef043e7536.webp` (flammemerket, 16/32/48 px, gjennomsiktige hjørner) |
 | `assets/css/style.css` | Felles stilark |
 | `assets/js/nav.js` | Mobilmeny (siden fungerer også uten JavaScript) |
 | `assets/fonts/inter-var-latin.woff2` | Selvhostet Inter (variabel font, 47 KB) |
-| `assets/img/` | Logo, hvit logovariant til footer, favicon.svg, og-image m.m. |
-| `logo.png` (rot) | Original logofil i full oppløsning – brukes ikke av sidene og kan slettes før publisering |
+| `assets/img/` | Logo, hvit logovariant til footer, og-image og optimaliserte fotografier |
+| `logo.png`, `691c...webp`, `test-images/` (rot) | Kildefiler i original oppløsning – brukes ikke av sidene og kan slettes før publisering |
 
-Sidevekt: ca. 160–165 KB per side inkludert font og logo.
+Fotografiene er nedskalert og komprimert (57–175 KB per bilde); samlet sidevekt
+ligger på ca. 250–420 KB per side inkludert font, logo og bilder.
 
 ## Forhåndsvisning lokalt
 
