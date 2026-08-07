@@ -50,6 +50,33 @@
 <body>
   <a class="skip-link" href="#hovedinnhold">Hopp til innhold</a>
 
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+4792477077">(+47) 924 77 077</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          <a href="mailto:post@brannradgivning.no">post@brannradgivning.no</a>
+        </li>
+        <li class="topbar-hours">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Man–fre: 08:00–16:00
+        </li>
+      </ul>
+      <ul class="topbar-social">
+        <li>
+          <a href="https://www.facebook.com/Brannr%C3%A5dgivning-111948170553744" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.77-3.89 1.1 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+            Facebook
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
@@ -63,6 +90,8 @@
         <ul id="site-menu" class="nav-menu">
           <li><a href="index.html" aria-current="page">Forside</a></li>
           <li><a href="tjenester.html">Tjenester</a></li>
+          <li><a href="prosjekter.html">Prosjekter</a></li>
+          <li><a href="pris.html">Pris</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
@@ -72,31 +101,96 @@
 
   <main id="hovedinnhold">
 
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Kristiansand · Oppdrag i hele Norge</p>
-          <h1>Brannteknisk rådgivning i alle faser av prosjektet</h1>
-          <p class="lead">Brannrådgivning AS utarbeider brannkonsept, gjennomfører uavhengig kontroll og følger prosjektet fra reguleringsplan til ferdigattest og videre inn i bruksfasen. Selskapet har sentral godkjenning i tiltaksklasse 3 for brannkonsept og uavhengig kontroll av brannsikkerhet.</p>
+    <section class="hero-full">
+      <figure class="hero-full__media">
+        <img src="assets/img/hero-festningsgata.jpg" alt="Festningsgata 40 i Kristiansand fotografert om kvelden" width="1920" height="1382" fetchpriority="high">
+      </figure>
+      <div class="wrap hero-full__inner">
+        <div class="hero-full__text">
+          <h1>Brannteknisk rådgivning i alle faser</h1>
+          <p class="lead">Brannkonsept, uavhengig kontroll og ansvarlig søker – fra reguleringsplan til ferdigattest. Sentral godkjenning i tiltaksklasse 3.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="kontakt.html">Kontakt oss</a>
             <a class="btn btn-ghost" href="tjenester.html">Våre tjenester</a>
           </div>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/img/hero-massivtre.jpg" alt="Råbygg i massivtre med synlige bjelker og store vindusflater" width="1024" height="768" fetchpriority="high">
-        </figure>
+        <dl class="hero-stats">
+          <div>
+            <dt>Erfaring</dt>
+            <dd>Siden 1993</dd>
+          </div>
+          <div>
+            <dt>Brannkonsept</dt>
+            <dd>Tiltaksklasse 3</dd>
+          </div>
+          <div>
+            <dt>Uavhengig kontroll</dt>
+            <dd>Tiltaksklasse 3</dd>
+          </div>
+          <div>
+            <dt>Oppdrag</dt>
+            <dd>Hele Norge</dd>
+          </div>
+        </dl>
+      </div>
+      <svg class="hero-full__scroll" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </section>
+
+    <section class="partners">
+      <div class="wrap">
+        <div class="partners__head">
+          <h2>Samarbeidspartnere</h2>
+        </div>
+      </div>
+      <div class="marquee">
+        <!-- Logoene ligger i to like sett slik at løkken blir sømløs -->
+        <div class="marquee__track">
+          <div class="marquee__item"><img src="assets/img/partnere/oslo-entreprenor.jpg" alt="Oslo Entreprenørbedrift AS" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/jula.jpg" alt="JULA" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/jr-management.jpg" alt="JR Management" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/backe-ostfold.jpg" alt="BACKE Østfold" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/gassteknikk.jpg" alt="Gassteknikk" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/hamre-familiecamping.jpg" alt="Hamre Familiecamping" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/metallbygg.jpg" alt="Metallbygg" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/agder-brannservice.jpg" alt="Agder Brannservice" width="2560" height="1198" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/bico.jpg" alt="Bico" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/brick.jpg" alt="BRICK" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/hsh.jpg" alt="HSH" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/austevoll-seafood.jpg" alt="Austevoll Seafood ASA" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/svalinn.jpg" alt="Svalinn" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/drag.jpg" alt="Drag" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item"><img src="assets/img/partnere/mosvold-co.jpg" alt="Mosvold &amp; Co" width="426" height="341" loading="lazy"></div>
+
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/oslo-entreprenor.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/jula.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/jr-management.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/backe-ostfold.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/gassteknikk.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/hamre-familiecamping.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/metallbygg.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/agder-brannservice.jpg" alt="" width="2560" height="1198" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/bico.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/brick.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/hsh.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/austevoll-seafood.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/svalinn.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/drag.jpg" alt="" width="426" height="341" loading="lazy"></div>
+          <div class="marquee__item" aria-hidden="true"><img src="assets/img/partnere/mosvold-co.jpg" alt="" width="426" height="341" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="form-note partners__note">Agder Brannservice leverer slokkeutstyr, brannalarm og nødlys – <a href="https://agderbrannservice.no/" target="_blank" rel="noopener">agderbrannservice.no</a>. Les aktuelle nyheter fra bransjen via <a href="https://www.brennaktuelt.no/" target="_blank" rel="noopener">brennaktuelt.no</a>.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
+      <div class="wrap split reveal">
         <div>
-          <h2 class="h-bar">Erfaring siden 1993</h2>
+          <h2 class="h-bar">Velkommen til Brannrådgivning AS</h2>
         </div>
         <div class="prose">
-          <p>Brannrådgivning AS ble etablert i 2020. Faglig leder Jan Hilmar Moe startet med brannteknisk dokumentasjon i 1993, og har siden den gang arbeidet med prosjektering og dokumentasjon av brannsikkerhet i hele Norge. Han var tidlig ute med deltagelse i en rekke prosjekter hvor massivtre ble benyttet i brannklasse 3.</p>
-          <p>Vi bistår byggherrer, arkitekter og entreprenører med brannteknisk rådgivning i alle faser – fra reguleringsplan gjennom prosjekterings- og byggefasen til tverrfaglig sluttkontroll og bistand i bruksfasen.</p>
+          <p>Vi har brannteknisk rådgivning som hovedfokus, men også uavhengig kontroll, ansvarlig søker og kontroll av byggeteknisk utførelse.</p>
+          <p>Selskapet ble etablert i 2020. Faglig leder Jan Hilmar Moe har arbeidet med brannteknisk dokumentasjon siden 1993, og var tidlig ute i prosjekter hvor massivtre ble benyttet i brannklasse 3.</p>
           <p><a href="om-oss.html">Les mer om selskapet</a></p>
         </div>
       </div>
@@ -104,40 +198,49 @@
 
     <section class="section section--warm">
       <div class="wrap">
-        <h2 class="h-bar">Tjenester</h2>
-        <p class="prose">Kjerneområdene våre er brannkonsept, uavhengig kontroll og rollen som ansvarlig søker. I tillegg bistår vi i tidligfase, ved sluttkontroll og med tilstandsvurdering av eksisterende bygg.</p>
-        <div class="card-grid">
+        <div class="section-head reveal">
+          <h2 class="h-bar">Tjenester</h2>
+          <p>Kjerneområdene våre – se <a href="tjenester.html">alle tjenester</a>.</p>
+        </div>
+        <div class="card-grid reveal-group">
           <article class="card">
-            <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3c1.4 4.2-.9 6.5-2.6 9-1 1.5-1.9 3-1.9 4.7A4.5 4.5 0 0 0 12 21a4.5 4.5 0 0 0 4.5-4.3c0-1.6-.5-3-1.4-4.5-.8 1-1.7 1.7-2.7 2 .9-3.3.4-6.6-.4-8.7z"/>
-            </svg>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.7c.5 2.4-.4 4-1.7 5.4C8.6 9.9 7 11.6 7 14.3a5 5 0 0 0 10 0c0-1.9-.7-3.3-1.7-4.6-.5.9-1.2 1.5-2 1.9.6-3.4-.3-6.5-1.3-8.9z"/>
+                <path d="M12 21a2.7 2.7 0 0 0 2.7-2.7c0-1.6-1.3-2.6-1.9-3.8-.6 1-1.5 1.6-2.4 2.4-.7.6-1.1 1.2-1.1 2A2.7 2.7 0 0 0 12 21z"/>
+              </svg>
+            </span>
             <h3>Brannkonsept</h3>
             <span class="tk">Tiltaksklasse 3</span>
             <p>Brannteknisk prosjektering etter TEK17 – med preaksepterte ytelser, eller med fravik dokumentert ved analyse.</p>
-            <a href="tjenester.html#brannkonsept">Om brannkonsept</a>
+            <a href="tjenester/brannkonsept.html">Om brannkonsept</a>
           </article>
           <article class="card">
-            <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="4.5" width="14" height="16.5" rx="1"/>
-              <path d="M9 4.5V3h6v1.5"/>
-              <path d="m9 13.5 2 2 4-4.5"/>
-            </svg>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 4.5H7.5A1.5 1.5 0 0 0 6 6v13.5A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H15"/>
+                <rect x="9" y="3" width="6" height="3" rx="1"/>
+                <path d="m9.75 13 1.75 1.75L14.75 11"/>
+              </svg>
+            </span>
             <h3>Uavhengig kontroll</h3>
             <span class="tk">Tiltaksklasse 2 og 3</span>
             <p>Uavhengig kontroll av brannsikkerhet etter byggesaksforskriften, dokumentert med kontrollerklæring.</p>
-            <a href="tjenester.html#uavhengig-kontroll">Om uavhengig kontroll</a>
+            <a href="tjenester/uavhengig-kontroll.html">Om uavhengig kontroll</a>
           </article>
           <article class="card">
-            <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 3h9l4 4v14H6z"/>
-              <path d="M15 3v4h4"/>
-              <path d="M9.5 12h5"/>
-              <path d="M9.5 15.5h5"/>
-            </svg>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2.75H7a1.75 1.75 0 0 0-1.75 1.75v15A1.75 1.75 0 0 0 7 21.25h10a1.75 1.75 0 0 0 1.75-1.75V7.5z"/>
+                <path d="M14 2.75V7.5h4.75"/>
+                <path d="M8.75 12.5h6.5"/>
+                <path d="M8.75 16h4.5"/>
+              </svg>
+            </span>
             <h3>Ansvarlig søker</h3>
             <span class="tk">Tiltaksklasse 2</span>
             <p>Koordinering av byggesøknaden mot kommunen – fra rammesøknad og nabovarsling til ferdigattest.</p>
-            <a href="tjenester.html#ansvarlig-soker">Om søkerrollen</a>
+            <a href="tjenester/ansvarlig-soker.html">Om søkerrollen</a>
           </article>
         </div>
       </div>
@@ -146,21 +249,97 @@
     <section class="section">
       <div class="wrap">
         <h2 class="h-bar">Sentral godkjenning</h2>
-        <p class="prose">Brannrådgivning AS har sentral godkjenning for ansvarsrett fra Direktoratet for byggkvalitet, gyldig 21.04.2026–21.04.2029, innenfor følgende områder:</p>
-        <dl class="approvals">
+        <div class="approval-layout">
           <div>
-            <dt>Prosjekterende – Brannkonsept</dt>
-            <dd>Tiltaksklasse 3</dd>
+            <p class="prose">Brannrådgivning AS har sentral godkjenning for ansvarsrett fra Direktoratet for byggkvalitet, gyldig 21.04.2026–21.04.2029, innenfor følgende områder:</p>
+            <dl class="approvals">
+              <div>
+                <dt>Prosjekterende – Brannkonsept</dt>
+                <dd>Tiltaksklasse 3</dd>
+              </div>
+              <div>
+                <dt>Uavhengig kontrollerende – Brannsikkerhet</dt>
+                <dd>Tiltaksklasse 3</dd>
+              </div>
+              <div>
+                <dt>Ansvarlig søker</dt>
+                <dd>Tiltaksklasse 2</dd>
+              </div>
+            </dl>
+            <p class="form-note"><a href="https://sgregister.dibk.no/enterprises/924496983" target="_blank" rel="noopener">Se godkjenningen i DiBKs register</a></p>
           </div>
-          <div>
-            <dt>Uavhengig kontrollerende – Brannsikkerhet</dt>
-            <dd>Tiltaksklasse 3</dd>
-          </div>
-          <div>
-            <dt>Ansvarlig søker</dt>
-            <dd>Tiltaksklasse 2</dd>
-          </div>
-        </dl>
+          <figure class="approval-badge">
+            <img src="assets/img/sentral-godkjenning.png" alt="Merke for sentral godkjenning fra Direktoratet for byggkvalitet" width="279" height="300" loading="lazy">
+            <p>Sentralt godkjent foretak<br>Direktoratet for byggkvalitet</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="h-bar">Prosjekter</h2>
+          <p>Boligblokker, næringsbygg og industrianlegg – i hele landet.</p>
+        </div>
+        <div class="project-grid reveal-group">
+          <article class="project">
+            <div class="project-media">
+              <img src="assets/img/prosjekt-trerorfabrikken.jpg" alt="Trerørfabrikken / Tubus i Sarpsborg" width="871" height="581" loading="lazy">
+              <span class="tag">Brannklasse 3</span>
+            </div>
+            <div class="project-body">
+              <h3>Trerørfabrikken / Tubus</h3>
+              <p class="place">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.5" r="2.75"/></svg>
+                Grålum, Sarpsborg
+              </p>
+              <p>Tre boligblokker med parkeringskjeller.</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-media">
+              <img src="assets/img/prosjekt-schultz.jpg" alt="Schultz gate 13–15 i Oslo" width="871" height="581" loading="lazy">
+              <span class="tag">Brannklasse 2</span>
+            </div>
+            <div class="project-body">
+              <h3>Schultz gate 13–15</h3>
+              <p class="place">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.5" r="2.75"/></svg>
+                Oslo
+              </p>
+              <p>Tomannsbolig og leilighetsbygg i bakgård.</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-media">
+              <img src="assets/img/prosjekt-padel-crop.jpg" alt="Heståsen Padel – innendørs padelanlegg i Kristiansand" width="890" height="285" loading="lazy">
+              <span class="tag">Idrettsbygg</span>
+            </div>
+            <div class="project-body">
+              <h3>Heståsen Padel</h3>
+              <p class="place">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.5" r="2.75"/></svg>
+                Kristiansand
+              </p>
+              <p>Innendørs padelanlegg med publikumsområde.</p>
+            </div>
+          </article>
+        </div>
+        <p class="prose people-note"><a href="prosjekter.html">Se alle pågående prosjekter</a></p>
+      </div>
+    </section>
+
+    <section class="image-band">
+      <figure class="image-band__media">
+        <img src="assets/img/massivtre-knutepunkt.jpg" alt="Detalj av knutepunkt i massivtrekonstruksjon" width="900" height="675" loading="lazy">
+      </figure>
+      <div class="wrap">
+        <div class="image-band__text reveal">
+          <h2>Tidlig ute med massivtre i brannklasse 3</h2>
+          <p>Faglig leder Jan Hilmar Moe har arbeidet med brannteknisk dokumentasjon siden 1993, og var tidlig ute i prosjekter der massivtre ble benyttet i brannklasse 3. Bærende konstruksjoner i tre stiller egne krav til dokumentasjon av brannmotstand, innkapsling og branncellebegrensning.</p>
+          <p><a href="om-oss.html">Les mer om selskapet</a></p>
+        </div>
       </div>
     </section>
 
@@ -183,6 +362,17 @@
       <div class="footer-brand">
         <img src="assets/img/logo-hvit.png" alt="Brannrådgivning AS" width="800" height="223">
         <p>Brannteknisk rådgivning i alle faser – fra reguleringsplan til bruksfase.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/Brannr%C3%A5dgivning-111948170553744" target="_blank" rel="noopener" aria-label="Brannrådgivning AS på Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.77-3.89 1.1 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="mailto:post@brannradgivning.no" aria-label="Send e-post til Brannrådgivning AS">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          </a>
+          <a href="tel:+4792477077" aria-label="Ring Brannrådgivning AS">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
       </div>
       <div>
         <p class="footer-heading">Kontakt</p>
@@ -191,6 +381,7 @@
             <li>Kartheia 5, 4626 Kristiansand S</li>
             <li><a href="tel:+4792477077">+47 924 77 077</a></li>
             <li><a href="mailto:post@brannradgivning.no">post@brannradgivning.no</a></li>
+            <li>Man–fre: 08:00–16:00</li>
           </ul>
         </address>
       </div>
@@ -199,13 +390,16 @@
         <ul>
           <li><a href="index.html">Forside</a></li>
           <li><a href="tjenester.html">Tjenester</a></li>
+          <li><a href="prosjekter.html">Pågående prosjekter</a></li>
+          <li><a href="referanseprosjekter.html">Referanseprosjekter</a></li>
+          <li><a href="pris.html">Pris</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>© 2026 Brannrådgivning AS · Org.nr 924 496 983</p>
+      <p>© 2026 Brannrådgivning AS · Org.nr 924 496 983 · <a href="https://sgregister.dibk.no/enterprises/924496983" target="_blank" rel="noopener">Sentral godkjenning</a></p>
     </div>
   </footer>
 </body>

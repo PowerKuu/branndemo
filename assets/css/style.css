@@ -25,6 +25,11 @@
   --line-input: #C9C5BE;
   --footer-muted: #B9B4AC;
   --max: 1120px;
+
+  /* Mykere kortskygger gir dybde uten flere oransje streker */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04), 0 2px 8px rgba(26, 26, 26, 0.05);
+  --shadow-md: 0 2px 4px rgba(26, 26, 26, 0.05), 0 12px 28px rgba(26, 26, 26, 0.09);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- Basis ---------- */
@@ -172,34 +177,25 @@ address {
   }
 }
 
-/* Kicker og overskriftsstrek — hentet fra den oransje streken i logoen */
+/* Overskrifter står på egen tyngde — ingen "eyebrow"-etiketter og ingen
+   strek over hver eneste h2. Klassen beholdes i markup for konsekvent luft. */
+.h-bar {
+  margin-bottom: 1.1rem;
+}
 
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.9rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Seksjonshode: overskrift + ingress som én blokk */
+.section-head {
+  max-width: 62ch;
+  margin-bottom: 2.25rem;
+}
+
+.section-head .h-bar {
+  margin-bottom: 0.6rem;
+}
+
+.section-head > p {
   color: var(--muted);
-}
-
-.kicker::before {
-  content: "";
-  width: 1.5rem;
-  height: 3px;
-  background: var(--brand);
-}
-
-.h-bar::before {
-  content: "";
-  display: block;
-  width: 2.25rem;
-  height: 3px;
-  background: var(--brand);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0;
 }
 
 /* ---------- Hopp til innhold ---------- */
@@ -218,6 +214,73 @@ address {
 .skip-link:focus {
   left: 0;
   color: #fff;
+}
+
+/* ---------- Kontaktstripe over menyen ---------- */
+
+.topbar {
+  background: var(--ink);
+  color: #EAE7E2;
+  font-size: 0.875rem;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.5rem;
+}
+
+.topbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+}
+
+.topbar li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.topbar svg {
+  flex-shrink: 0;
+  color: var(--brand);
+}
+
+.topbar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  color: var(--brand);
+}
+
+.topbar .topbar-hours {
+  color: var(--footer-muted);
+}
+
+.topbar :focus-visible {
+  outline-color: var(--brand);
+}
+
+.topbar-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 599.98px) {
+  .topbar .topbar-hours {
+    display: none;
+  }
 }
 
 /* ---------- Toppfelt og meny ---------- */
@@ -464,6 +527,235 @@ address {
   }
 }
 
+/* ---------- Forsidens hovedbilde (fullskjerm) ---------- */
+
+.hero-full {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(88svh, 780px);
+  padding-block: 6rem 3.5rem;
+  border-bottom: none;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.hero-full__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+.hero-full__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+/* Kveldsbildet er mørkt i utgangspunktet, så det trenger ingen ekstra
+   nedtoning — bare litt ro i metningen. */
+.hero-full__media img {
+  filter: saturate(0.9) contrast(1.02);
+}
+
+/* To lag: en jevn mørk bunn som sikrer kontrast overalt, og en gradient
+   som gjør det ekstra mørkt der teksten faktisk står. */
+.hero-full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(10, 9, 8, 0.85) 0%, rgba(10, 9, 8, 0.62) 34%, rgba(10, 9, 8, 0.28) 66%, rgba(10, 9, 8, 0.2) 100%),
+    linear-gradient(to right, rgba(10, 9, 8, 0.62) 0%, rgba(10, 9, 8, 0.25) 55%, transparent 100%);
+}
+
+.hero-full__inner {
+  width: 100%;
+}
+
+.hero-full__text {
+  max-width: 44rem;
+}
+
+.hero-full h1 {
+  color: #fff;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 18ch;
+  margin-bottom: 1.1rem;
+  text-wrap: balance;
+}
+
+.hero-full .lead {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  max-width: 52ch;
+  margin-bottom: 2rem;
+}
+
+.hero-full .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  backdrop-filter: blur(2px);
+}
+
+.hero-full .btn-ghost:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.hero-full :focus-visible {
+  outline-color: #fff;
+}
+
+/* Nøkkeltall langs bunnen av hovedbildet */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1px;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 1.5rem;
+}
+
+.hero-stats div {
+  padding-right: 1rem;
+}
+
+.hero-stats dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 0.3rem;
+}
+
+.hero-stats dd {
+  margin: 0;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Liten scroll-hint nederst */
+.hero-full__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  color: rgba(255, 255, 255, 0.6);
+  animation: hero-bob 2.4s var(--ease) infinite;
+}
+
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-full__scroll {
+    animation: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .hero-full {
+    min-height: 0;
+    padding-block: 4rem 2.75rem;
+  }
+  .hero-stats {
+    margin-top: 2rem;
+    gap: 1.1rem 1px;
+  }
+  .hero-full__scroll {
+    display: none;
+  }
+}
+
+/* Kompakt hero på tjenestesidene */
+
+.hero--compact {
+  padding-block: 2.25rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero--compact {
+    padding-block: 2.75rem 3rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero--compact {
+    padding-block: 3rem 3.25rem;
+  }
+}
+
+.hero--compact h1 {
+  max-width: 26ch;
+}
+
+.hero--compact .lead {
+  margin-bottom: 0;
+}
+
+/* ---------- Brødsmuler ---------- */
+
+.breadcrumb {
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--line-input);
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--brand-deep);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Kolonneoverskrift som gjentar tjenestenavnet — synlig for skjermlesere,
+   men visuelt nedtonet siden h1 rett over sier det samme. */
+.visually-quiet {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* Foto i venstre kolonne av en delt seksjon */
 
 .side-photo {
@@ -499,19 +791,46 @@ address {
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 1.5rem;
+  border-radius: 6px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #D9D5CD;
+  box-shadow: var(--shadow-md);
+}
+
+/* Lite, nøkternt ikon — ingen stor fargeflate. Ikonet er et støttemerke,
+   ikke hovedelementet i kortet. */
 .card-icon {
+  display: block;
+  margin-bottom: 0.85rem;
   color: var(--brand-deep);
-  margin-bottom: 0.9rem;
+}
+
+.card-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .card h3 {
   margin-bottom: 0.4rem;
+}
+
+/* Lenken forankres i bunnen slik at kortene i en rad flukter */
+.card > a:last-child {
+  margin-top: auto;
+  padding-top: 0.35rem;
 }
 
 .card .tk {
@@ -633,39 +952,87 @@ address {
 
 /* ---------- Personer ---------- */
 
+/* Tre kort side om side på brede skjermer — ikke låst til to spalter. */
 .people {
   display: grid;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-  max-width: 44rem;
+  gap: 1.5rem;
+  margin-top: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }
 
-@media (min-width: 640px) {
-  .people {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* Kortet ligger rundt hele personen — ikke rundt tittelen. */
 .person {
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--brand);
-  border-radius: 3px;
-  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
   background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
 }
 
 .person h3 {
   margin-bottom: 0.15rem;
 }
 
+/* Stillingstittelen er ren tekst — ingen ramme, bakgrunn eller skygge. */
 .person .role {
   color: var(--muted);
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
-.person p {
-  font-size: 0.975rem;
+/* Erfaring som ren liste: stilling til venstre, antall år til høyre. */
+.person-cv {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.person-cv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.2rem 0;
+}
+
+.person-cv dt {
+  color: var(--text);
+}
+
+.person-cv dd {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.person-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0.9rem 0 0;
+}
+
+/* Kontaktlinjene forankres i bunnen slik at kortene flukter */
+.person-contact {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 1rem 0 0;
+  font-size: 0.925rem;
+}
+
+.person-contact li {
+  margin-bottom: 0.25rem;
+}
+
+.person-contact li:last-child {
+  margin-bottom: 0;
 }
 
 .people-note {
@@ -829,6 +1196,763 @@ address {
 
 .footer-bottom p {
   margin: 0;
+}
+
+/* ---------- Sentral godkjenning: merke ---------- */
+
+.approval-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .approval-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3.5rem;
+  }
+}
+
+/* Venstrestilt som resten av siden — ikke sentrert i egen boks. */
+.approval-badge {
+  max-width: 15rem;
+  margin-inline: 0;
+}
+
+.approval-badge img {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  margin-inline: 0;
+}
+
+.approval-badge p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* ---------- Prosjekter ---------- */
+
+.project-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+/* Alle kortene i en rad blir like høye, og bildene får identisk høyde.
+   Teksten kan variere i lengde uten at merkelappene havner i utakt. */
+.project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Rammen setter høyden (3:2), ikke bildet. Da får alle kortene identisk
+   bildehøyde uansett om kilden er stående, liggende eller et bredt utsnitt. */
+.project-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: var(--bg-warm);
+  transition: transform 0.5s var(--ease);
+}
+
+.project:hover img {
+  transform: scale(1.045);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.35rem 1.35rem;
+  flex: 1;
+}
+
+.project h3 {
+  font-size: 1.075rem;
+  margin-bottom: 0.15rem;
+}
+
+.project .place {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.project p {
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* auto-margin dytter merkelappen til bunnen slik at den står på
+   samme linje i alle kortene i raden */
+.project .tag {
+  margin-top: auto;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bg-warm);
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Merkelapp lagt oppå bildet */
+.project-media .tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: transparent;
+  color: var(--ink);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Referanseprosjekter — kompakt rutenett */
+
+.ref-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+/* Referansekort: bildet fyller hele kortet, teksten ligger oppå.
+   Gir mer bilde og mindre "boks med bildestripe". */
+.ref {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 15rem;
+  border-radius: 6px;
+  background: var(--ink);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.ref:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.ref img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg-warm);
+  transition: transform 0.5s var(--ease);
+}
+
+.ref:hover img {
+  transform: scale(1.05);
+}
+
+.ref::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.9) 0%, rgba(12, 11, 10, 0.55) 42%, rgba(12, 11, 10, 0.08) 78%);
+}
+
+.ref-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1.1rem 1.15rem 1.15rem;
+}
+
+.ref h3 {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.ref ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ref li {
+  margin-bottom: 0.15rem;
+}
+
+/* ---------- Pris ---------- */
+
+.price-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 800px) {
+  .price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.price-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.price-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.price-card ul {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.price-card li {
+  margin-bottom: 0.35rem;
+  font-size: 0.975rem;
+}
+
+/* ---------- Bildegalleri ---------- */
+
+.gallery {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.gallery figure {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg-warm);
+}
+
+.gallery figcaption {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Kart ---------- */
+
+.map-embed {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
+}
+
+/* ---------- Samarbeidspartnere (logokarusell) ---------- */
+
+/* Ligger rett under hovedbildet — holdes lav og rolig så den fungerer
+   som en tillitsstripe, ikke som en egen seksjon. */
+.partners {
+  padding-block: 2.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.partners__head {
+  margin-bottom: 1.5rem;
+}
+
+.partners__head h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.partners__head p {
+  display: none;
+}
+
+/* Maske gir mykt inn/ut-toning i kantene i stedet for hard avkutting */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7rem, #000 calc(100% - 7rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7rem, #000 calc(100% - 7rem), transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+/* Sporet inneholder to identiske sett med logoer.
+   Å flytte det -50% gir et sømløst, uendelig løp. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Ingen ramme rundt hver logo — de flyter fritt på hvit bunn, som gir
+   et roligere og mindre "malbasert" uttrykk. */
+.marquee__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9.5rem;
+  height: 3.75rem;
+  padding: 0 0.5rem;
+}
+
+.marquee__item img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  /* Logoene har ulike bakgrunner og metningsgrad — nedtoning gir et
+     rolig, enhetlig bånd, full farge ved hover. */
+  filter: grayscale(1);
+  opacity: 0.65;
+  transition: filter 0.25s, opacity 0.25s;
+}
+
+.marquee__item:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+}
+
+.partners__note {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Samarbeidspartner (enkeltkort) ---------- */
+
+.partner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+.partner img {
+  height: 56px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.partner p {
+  font-size: 0.95rem;
+  max-width: 48ch;
+}
+
+/* ---------- Sosiale lenker i bunnfeltet ---------- */
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #4A4742;
+  border-radius: 3px;
+  color: #fff;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.social a:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* ---------- Sidetopp med bilde (underliggende sider) ---------- */
+
+.page-head {
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--line);
+  padding-block: 3rem;
+}
+
+.page-head__inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.page-head__text h1 {
+  margin-bottom: 0.9rem;
+}
+
+.page-head__text .lead {
+  font-size: 1.125rem;
+  color: var(--muted);
+  max-width: 56ch;
+  margin: 0;
+}
+
+.page-head__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 799.98px) {
+  .page-head__media {
+    display: none;
+  }
+}
+
+@media (min-width: 800px) {
+  .page-head {
+    padding-block: 3.5rem;
+  }
+  .page-head__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3.5rem;
+  }
+}
+
+/* ---------- Rollekort med bilde ---------- */
+
+.rolecard-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.rolecard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.rolecard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.rolecard__media {
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+.rolecard__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.rolecard:hover .rolecard__media img {
+  transform: scale(1.045);
+}
+
+.rolecard__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.4rem;
+}
+
+.rolecard__body .tk {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.rolecard__body h3 {
+  margin-bottom: 0.5rem;
+}
+
+.rolecard__body p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.rolecard__body > a:last-child {
+  margin-top: auto;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Tjenesteliste (uten ikoner) ---------- */
+
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.service-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.service-list a {
+  display: block;
+  height: 100%;
+  padding: 1.35rem 2.5rem 1.35rem 0;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: background-color 0.2s, padding-left 0.25s var(--ease);
+}
+
+.service-list a::after {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  right: 1rem;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--brand-deep);
+  border-right: 2px solid var(--brand-deep);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+
+.service-list a:hover {
+  background: var(--bg-warm);
+  padding-left: 1rem;
+}
+
+.service-list a:hover::after {
+  opacity: 1;
+  transform: rotate(45deg) translate(2px, -2px);
+}
+
+.service-list h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.service-list a:hover h3 {
+  color: var(--brand-deep);
+}
+
+.service-list p {
+  font-size: 0.925rem;
+  color: var(--muted);
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* Skiller kolonnene når lista går i to spalter */
+@media (min-width: 62rem) {
+  .service-list {
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---------- Bildebånd i full bredde ---------- */
+
+.image-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 26rem;
+  padding-block: 4.5rem;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+/* .wrap er et flex-element her. Uten full bredde ville den bare bli så bred
+   som innholdet og havne midtstilt av sin egen auto-marg. */
+.image-band > .wrap {
+  width: 100%;
+}
+
+.image-band__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+.image-band__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgba(12, 11, 10, 0.9) 0%, rgba(12, 11, 10, 0.72) 48%, rgba(12, 11, 10, 0.42) 100%);
+}
+
+.image-band__text {
+  max-width: 40rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: left;
+}
+
+/* Overskriften får bryte ut av tekstblokkens bredde slik at den står på
+   én linje. Den krymper på smale skjermer i stedet for å brekke. */
+.image-band h2 {
+  color: #fff;
+  font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+  margin-bottom: 0.9rem;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* På små skjermer er det ikke plass til én linje — da tillates bryting. */
+@media (max-width: 40rem) {
+  .image-band h2 {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+.image-band a:not(.btn) {
+  color: #fff;
+}
+
+.image-band :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Rolig innfading ved scroll ---------- */
+
+/* Kun aktiv med JS, slik at innholdet alltid er synlig uten.
+   Skjuling skjer bare så lenge elementet ikke er markert som synlig — da kan
+   innholdet aldri bli hengende usynlig om en overgang ikke kjører. */
+.js .reveal:not(.is-visible),
+.js .reveal-group:not(.is-visible) > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal,
+.js .reveal-group > * {
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.js .reveal-group > * {
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Ved redusert bevegelse vises alt umiddelbart, uten forskyvning. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.is-visible),
+  .js .reveal-group:not(.is-visible) > * {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- 404 ---------- */
